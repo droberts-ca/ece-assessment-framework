@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECE Participation & Access Assessment Framework</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .core-question {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 25px;
+            margin: 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+        
+        nav {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 2px solid #e9ecef;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        nav button {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.95em;
+        }
+        
+        nav button:hover, nav button.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            color: #495057;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .domain-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .domain-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+        
+        .indicator-list {
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        
+        .indicator-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .indicator-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .access-questions {
+            background: #e7f3ff;
+            border-left: 4px solid #007bff;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+        
+        .access-questions li {
+            padding: 6px 0;
+            font-style: italic;
+        }
+        
+        .context-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .context-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .context-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .context-box h4 {
+            color: white;
+            margin: 0 0 10px 0;
+            font-size: 1.3em;
+        }
+        
+        .decision-box {
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            border: 3px solid;
+        }
+        
+        .decision-yes {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .decision-no {
+            background: #cce5ff;
+            border-color: #007bff;
+        }
+        
+        .decision-unclear {
+            background: #fff3cd;
+            border-color: #ffc107;
+        }
+        
+        .decision-box h3 {
+            margin-top: 0;
+        }
+        
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .comparison-card {
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .bad-example {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+        }
+        
+        .good-example {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+        }
+        
+        .checklist-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 2px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checklist-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+        
+        .breakdown-section {
+            background: #fff3cd;
+            padding: 15px;
+            margin: 15px 0 15px 30px;
+            border-radius: 6px;
+            display: none;
+        }
+        
+        .breakdown-section.show {
+            display: block;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .alert {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .comparison-table {
+                grid-template-columns: 1fr;
+            }
+            
+            nav {
+                padding: 10px;
+            }
+            
+            nav button {
+                font-size: 0.85em;
+                padding: 8px 15px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ECE Participation & Access Assessment</h1>
+            <p>An ecologically valid framework for early childhood eligibility (ages 3-5)</p>
+        </header>
+        
+        <div class="core-question">
+            <strong>Core Question:</strong> Does this child need specialized instruction to access learning opportunities (participation in routines, peer interaction, exploration, communication) that typical environments provide naturally to age peers?
+        </div>
+        
+        <nav id="nav">
+            <button onclick="showSection('overview')" class="active">Overview</button>
+            <button onclick="showSection('domains')">5 Domains</button>
+            <button onclick="showSection('protocol')">Observation Protocol</button>
+            <button onclick="showSection('matrix')">Cross-Disciplinary Matrix</button>
+            <button onclick="showSection('decision')">Decision Framework</button>
+            <button onclick="showSection('language')">Documentation Language</button>
+            <button onclick="showSection('checklist')">Teacher Checklist</button>
+            <button onclick="showSection('alignment')">Framework Alignment</button>
+        </nav>
+        
+        <div class="content">
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="active">
+                <h2>Framework Overview</h2>
+                
+                <h3>Why This Framework?</h3>
+                <p>Traditional preschool assessments pull children into contrived testing situations and generate percentile ranks that don't reflect real participation. For 3-5 year olds, IDEA requires evidence of educational impact on "participation in age-appropriate activities" - yet we rarely assess participation ecologically.</p>
+                
+                <p>The new California Preschool/TK Learning Foundations (PTKLF, 2024) explicitly state: <em>"Young children are curious and eager to explore and make sense of their world. Through child-led play, exploration, and interaction with adults and peers at home and in the early education environment, children develop skills that set the foundation for success in school and life."</em> This framework operationalizes that vision for IDEA eligibility decisions.</p>
+                
+                <h3>What Makes This Ecological?</h3>
+                <ul>
+                    <li>Observations across multiple natural contexts (not just testing rooms)</li>
+                    <li>Documentation of environmental supports that enable or constrain access</li>
+                    <li>Comparison to what peers access naturally (not national norms)</li>
+                    <li>Focus on participation patterns, not isolated skill deficits</li>
+                    <li>Cross-disciplinary integration around function, not separate domain testing</li>
+                </ul>
+                
+                <div class="alert alert-info">
+                    <strong>Aligned with PTKLF Guiding Principles:</strong><br>
+                    "Children demonstrate varying strengths and needs in their development and learning across domains. Each child is unique and develops in their own way and at their own pace... A child's individual learning path is influenced by many factors, including their temperament; racial-ethnic, cultural, and linguistic experiences; living conditions; personal strengths, interests, abilities, and dispositions."
+                </div>
+                
+                <h3>How This Prevents Both Over- and Under-Identification</h3>
+                <div class="comparison-table">
+                    <div class="comparison-card good-example">
+                        <h4>For Context-Dependent Children</h4>
+                        <p>When abilities shift dramatically across settings, environmental documentation captures what categorical labels miss. We document that specialized instruction is needed to ensure access across contexts where peers participate naturally.</p>
+                    </div>
+                    <div class="comparison-card good-example">
+                        <h4>For Context-Supported Children</h4>
+                        <p>When children function well with rich universal supports, environmental reasoning protects against unnecessary qualification. If they access learning through typical classroom supports available to all students, specialized instruction isn't needed.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 5 DOMAINS SECTION -->
+            <section id="domains">
+                <h2>Five Participation Domains</h2>
+                
+                <div class="domain-card">
+                    <h3>1. Co-regulation & Engagement</h3>
+                    <p><strong>Child's ability to participate in routines, transition between activities, and maintain engagement</strong></p>
+                    
+                    <h4>Observable Indicators:</h4>
+                    <ul class="indicator-list">
+                        <li>Participates in group routines (circle time, snack, cleanup)</li>
+                        <li>Transitions between activities with environmental supports</li>
+                        <li>Maintains engagement during adult-led and child-directed activities</li>
+                        <li>Uses available supports (visual schedules, peer models, adult scaffolding)</li>
+                    </ul>
+                    
+                    <div class="access-questions">
+                        <h4>Access Questions to Guide Eligibility:</h4>
+                        <ul>
+                            <li>Can child follow the flow of daily routines with supports available to all children?</li>
+                            <li>Do they need specialized instruction to navigate transitions?</li>
+                            <li>What level of scaffolding enables participation vs. what peers receive naturally?</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="domain-card">
+                    <h3>2. Communication & Shared Intent</h3>
+                    <p><strong>Ability to initiate/respond to communication and participate in reciprocal interaction</strong></p>
+                    
+                    <h4>Observable Indicators:</h4>
+                    <ul class="indicator-list">
+                        <li>Initiates communication for wants, needs, and social connection</li>
+                        <li>Responds to communication bids from adults and peers</li>
+                        <li>Participates in back-and-forth exchanges (verbal, gestural, AAC)</li>
+                        <li>Accesses communication across contexts (structured and play-based)</li>
+                    </ul>
+                    
+                    <div class="access-questions">
+                        <h4>Access Questions to Guide Eligibility:</h4>
+                        <ul>
+                            <li>Can child make their needs known in ways the environment can respond to?</li>
+                            <li>Do they participate in the give-and-take of classroom communication?</li>
+                            <li>Is specialized instruction needed to access communication opportunities peers use naturally?</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="domain-card">
+                    <h3>3. Social Participation & Play</h3>
+                    <p><strong>Engagement with peers and participation in shared play and social routines</strong></p>
+                    
+                    <h4>Observable Indicators:</h4>
+                    <ul class="indicator-list">
+                        <li>Enters and maintains peer interactions</li>
+                        <li>Participates in parallel, associative, or cooperative play</li>
+                        <li>Responds to social cues and expectations of the setting</li>
+                        <li>Navigates conflicts and social problem-solving with available supports</li>
+                    </ul>
+                    
+                    <div class="access-questions">
+                        <h4>Access Questions to Guide Eligibility:</h4>
+                        <ul>
+                            <li>Can child access peer interaction that happens naturally in the classroom?</li>
+                            <li>Do they participate in the social fabric of the environment?</li>
+                            <li>Is specialized instruction needed to navigate social expectations?</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="domain-card">
+                    <h3>4. Motor Exploration & Independence</h3>
+                    <p><strong>Physical access to materials, spaces, and participation in motor-based activities</strong></p>
+                    
+                    <h4>Observable Indicators:</h4>
+                    <ul class="indicator-list">
+                        <li>Accesses classroom spaces and materials independently</li>
+                        <li>Participates in gross motor activities (playground, movement)</li>
+                        <li>Engages with fine motor materials (manipulatives, art, writing tools)</li>
+                        <li>Navigates physical demands of routines with typical supports</li>
+                    </ul>
+                    
+                    <div class="access-questions">
+                        <h4>Access Questions to Guide Eligibility:</h4>
+                        <ul>
+                            <li>Can child physically access learning spaces and materials?</li>
+                            <li>Do they participate in motor-based activities alongside peers?</li>
+                            <li>Is specialized instruction or equipment needed beyond universal design?</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="domain-card">
+                    <h3>5. Symbolic Representation & Learning</h3>
+                    <p><strong>Engagement with symbolic play, books, early literacy/numeracy, and representational thinking</strong></p>
+                    
+                    <h4>Observable Indicators:</h4>
+                    <ul class="indicator-list">
+                        <li>Engages with books, songs, and literacy-rich activities</li>
+                        <li>Participates in pretend play and representational thinking</li>
+                        <li>Shows interest in letters, numbers, and symbolic representation</li>
+                        <li>Accesses learning embedded in play and routines</li>
+                    </ul>
+                    
+                    <div class="access-questions">
+                        <h4>Access Questions to Guide Eligibility:</h4>
+                        <ul>
+                            <li>Can child access early learning opportunities embedded in the environment?</li>
+                            <li>Do they engage with symbolic representation at developmentally appropriate levels?</li>
+                            <li>Is specialized instruction needed to access what's naturally available?</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- OBSERVATION PROTOCOL SECTION -->
+            <section id="protocol">
+                <h2>Contextual Observation Protocol</h2>
+                
+                <p><strong>Observe the child across at least 2 contrasting contexts for each domain.</strong> Document participation patterns, environmental supports present, and where access breaks down.</p>
+                
+                <div class="context-grid">
+                    <div class="context-box">
+                        <h4>High Structure</h4>
+                        <p>Circle time, teacher-directed activities, structured lessons</p>
+                    </div>
+                    <div class="context-box">
+                        <h4>Low Structure</h4>
+                        <p>Free play, outdoor time, choice time</p>
+                    </div>
+                    <div class="context-box">
+                        <h4>Transitions</h4>
+                        <p>Arrival, cleanup, between activities, departure</p>
+                    </div>
+                    <div class="context-box">
+                        <h4>Peer-Dense</h4>
+                        <p>Centers with multiple children, playground, lunch tables</p>
+                    </div>
+                    <div class="context-box">
+                        <h4>Adult-Supported</h4>
+                        <p>Small group, one-on-one check-ins, guided activities</p>
+                    </div>
+                </div>
+                
+                <h3>For Each Context, Document:</h3>
+                <ul>
+                    <li><strong>What does participation look like?</strong></li>
+                    <li><strong>What environmental supports enable access?</strong> (visuals, peer models, adult proximity, sensory accommodations)</li>
+                    <li><strong>Where does access break down?</strong></li>
+                    <li><strong>What do peers do naturally that this child needs explicit support to do?</strong></li>
+                    <li><strong>Is the gap due to missing universal supports, or does it require specialized instruction?</strong></li>
+                </ul>
+            </section>
+            
+            <!-- CROSS-DISCIPLINARY MATRIX SECTION -->
+            <section id="matrix">
+                <h2>Cross-Disciplinary Participation Matrix</h2>
+                
+                <p>Each discipline observes the same contexts and moments through their lens. This prevents siloed reports and creates integrated documentation of participation.</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Context</th>
+                            <th>SLP: Communication Access</th>
+                            <th>OT: Sensory/Motor Access</th>
+                            <th>PT: Mobility/Position</th>
+                            <th>Psych: Social-Emotional</th>
+                            <th>Teacher: Participation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Circle Time</strong></td>
+                            <td>Responds to questions? Follows multi-step directions?</td>
+                            <td>Maintains seated position? Manages sensory input?</td>
+                            <td>Transitions to/from floor? Positioning needs?</td>
+                            <td>Engages with group? Regulates attention?</td>
+                            <td>Overall participation pattern</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Free Play</strong></td>
+                            <td>Initiates with peers? Participates in exchanges?</td>
+                            <td>Accesses materials? Fine motor engagement?</td>
+                            <td>Navigates play spaces? Gross motor play?</td>
+                            <td>Enters peer play? Navigates social demands?</td>
+                            <td>Overall participation pattern</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transitions</strong></td>
+                            <td>Follows transition cues? Uses communication supports?</td>
+                            <td>Manages sensory shifts? Motor planning?</td>
+                            <td>Moves between spaces? Physical navigation?</td>
+                            <td>Regulates during change? Uses available supports?</td>
+                            <td>Overall participation pattern</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="alert alert-info">
+                    <strong>Key Principle:</strong> All disciplines document the <strong>same participation moments</strong>, revealing how different factors interact to enable or constrain access. This creates a holistic picture instead of fragmented domain assessments.
+                </div>
+            </section>
+            
+            <!-- DECISION FRAMEWORK SECTION -->
+            <section id="decision">
+                <h2>Environmental Access Decision Framework</h2>
+                
+                <div class="core-question">
+                    <strong>The Core Eligibility Question:</strong><br>
+                    "Does this child need specialized instruction to access learning opportunities (participation in routines, peer interaction, exploration, communication) that typical environments provide naturally to age peers?"
+                </div>
+                
+                <div class="decision-box decision-yes">
+                    <h3>✓ YES - Specialized Instruction Needed</h3>
+                    <p><strong>When typical environmental supports and universal differentiation are insufficient:</strong></p>
+                    <ul>
+                        <li>Child cannot access participation opportunities peers access naturally</li>
+                        <li>Environmental modifications beyond universal design are needed</li>
+                        <li>Explicit, systematic instruction is required for generalization across contexts</li>
+                        <li>Gap persists even when high-quality universal supports are present</li>
+                    </ul>
+                    <p><strong>→ Document:</strong> specific participation barriers, contexts where access breaks down, what specialized instruction will target</p>
+                </div>
+                
+                <div class="decision-box decision-no">
+                    <h3>✓ NO - Universal Supports Sufficient</h3>
+                    <p><strong>When child can access learning with typical environmental supports:</strong></p>
+                    <ul>
+                        <li>Child participates successfully with universal design and differentiation</li>
+                        <li>Supports needed are available to all children in typical ECE settings</li>
+                        <li>Skills generalize across contexts with naturally occurring scaffolding</li>
+                        <li>Environmental fit is strong with age-typical supports</li>
+                    </ul>
+                    <p><strong>→ Document:</strong> environmental supports that enable access, contexts of successful participation, protective record for future reference</p>
+                </div>
+                
+                <div class="decision-box decision-unclear">
+                    <h3>? UNCLEAR - Environmental Analysis Needed</h3>
+                    <p><strong>When current environment lacks sufficient universal supports:</strong></p>
+                    <ul>
+                        <li>Environment is not yet inclusive/accessible for any children</li>
+                        <li>Universal design features are missing</li>
+                        <li>Cannot determine if gap is environmental design or need for specialized instruction</li>
+                    </ul>
+                    <p><strong>→ Action:</strong> Implement universal supports first, then reassess. Document what environmental changes are needed before eligibility can be determined.</p>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <strong>Critical Note:</strong><br>
+                    In districts where inclusive infrastructure is still developing, eligibility often becomes the de facto gateway to participation. EEC reasoning makes this visible and accountable: we're documenting whether the environment provides access, not just whether the child has a deficit.
+                </div>
+            </section>
+            
+            <!-- DOCUMENTATION LANGUAGE SECTION -->
+            <section id="language">
+                <h2>Sample Documentation Language</h2>
+                
+                <h3>Key Linguistic Shifts:</h3>
+                <ul>
+                    <li>From <strong>"has a disorder"</strong> → to <strong>"requires supports to access"</strong></li>
+                    <li>From <strong>"delays in X domain"</strong> → to <strong>"participation contingent on environmental features"</strong></li>
+                    <li>From <strong>percentile ranks</strong> → to <strong>descriptions of participation across contexts</strong></li>
+                    <li>From <strong>isolated skill deficits</strong> → to <strong>barriers to environmental access</strong></li>
+                    <li>From <strong>"impaired communication"</strong> → to <strong>"communication dependent on scaffolding"</strong></li>
+                </ul>
+                
+                <div class="comparison-table">
+                    <div class="comparison-card bad-example">
+                        <h4>❌ Categorical/Deficit Language</h4>
+                        <div style="margin-top: 15px;">
+                            <p><strong>Example 1:</strong><br>"Student has a moderate language disorder affecting classroom participation."</p>
+                            <p style="font-size: 0.9em; font-style: italic;">→ Says nothing about environmental contingency or what access looks like</p>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <p><strong>Example 2:</strong><br>"Child demonstrates delays in expressive and receptive language."</p>
+                            <p style="font-size: 0.9em; font-style: italic;">→ Focuses on deficit, not participation or access needs</p>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <p><strong>Example 3:</strong><br>"Student scored below the 5th percentile on standardized testing."</p>
+                            <p style="font-size: 0.9em; font-style: italic;">→ Decontextualized score tells nothing about real-world participation</p>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-card good-example">
+                        <h4>✓ Environmental/Access Language</h4>
+                        <div style="margin-top: 15px;">
+                            <p><strong>Example 1:</strong><br>"Student requires visual supports, predictable routines, and adult scaffolding to access peer interaction and group instruction; participation decreases significantly in less structured contexts."</p>
+                            <p style="font-size: 0.9em; font-style: italic;">→ Describes environmental contingency and where access breaks down</p>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <p><strong>Example 2:</strong><br>"In structured small-group activities with visual supports, child initiates communication and participates in exchanges. In open-ended peer play without adult scaffolding, child withdraws and does not initiate interaction."</p>
+                            <p style="font-size: 0.9em; font-style: italic;">→ Shows participation as context-dependent, not globally impaired</p>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <p><strong>Example 3:</strong><br>"Specialized instruction is needed to teach generalization of communication skills across contexts, enabling student to access peer interaction opportunities that classmates navigate naturally."</p>
+                            <p style="font-size: 0.9em; font-style: italic;">→ Frames specialized instruction as access support, compared to peer access</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- TEACHER CHECKLIST SECTION -->
+            <section id="checklist">
+                <h2>Teacher Participation Checklist</h2>
+                
+                <div class="alert alert-info">
+                    <strong>For Teachers:</strong> This checklist helps you document what you already see. Check off what's true across different parts of the day. There are no "right" answers - we're capturing participation patterns, not deficits.
+                </div>
+                
+                <div class="domain-card">
+                    <h3>Arrival & Transitions</h3>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Enters classroom and finds their spot (cubby, carpet, table)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Follows transition routines (cleanup, lining up, moving between activities)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Uses visual supports if available (schedule, transition cards, timers)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Transitions at similar pace to peers</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Manages belongings (backpack, coat, water bottle)</label>
+                    </div>
+                    <div class="breakdown-section">
+                        <strong>When this breaks down:</strong>
+                        <p>What contexts make transitions harder? What supports help?</p>
+                        <textarea style="width: 100%; min-height: 60px; padding: 10px; border-radius: 4px; border: 1px solid #ced4da;"></textarea>
+                    </div>
+                </div>
+                
+                <div class="domain-card">
+                    <h3>Circle Time / Group Instruction</h3>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Joins the group and finds a spot</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Maintains attention during activities (songs, stories, calendar)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Responds when called on or invited to participate</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Follows group instructions ("Everyone stand up," "Touch your nose")</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Participates in group responses (singing, movements, call-and-response)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Waits for turn without adult support</label>
+                    </div>
+                    <div class="breakdown-section">
+                        <strong>When this breaks down:</strong>
+                        <p>What helps? (proximity to teacher, visual cues, shorter duration?) What makes it harder?</p>
+                        <textarea style="width: 100%; min-height: 60px; padding: 10px; border-radius: 4px; border: 1px solid #ced4da;"></textarea>
+                    </div>
+                </div>
+                
+                <div class="domain-card">
+                    <h3>Free Play / Centers</h3>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Chooses an activity or center</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Engages with materials for sustained periods</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Plays alongside peers (parallel play)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Joins peers in shared play</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Initiates interaction with peers during play</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Responds to peers' play invitations or ideas</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Navigates conflicts or problems during play</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Transitions between play activities</label>
+                    </div>
+                    <div class="breakdown-section">
+                        <strong>When this breaks down:</strong>
+                        <p>Which centers work best? Where does child withdraw or need adult support?</p>
+                        <textarea style="width: 100%; min-height: 60px; padding: 10px; border-radius: 4px; border: 1px solid #ced4da;"></textarea>
+                    </div>
+                </div>
+                
+                <div class="domain-card">
+                    <h3>Routines (Snack, Lunch, Bathroom)</h3>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Participates in mealtime routines (handwashing, getting food, sitting)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Communicates wants/needs during meals</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Interacts with peers during meal times</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Manages self-care with typical supports (opening containers, using utensils)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Follows bathroom routines independently</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Asks for help when needed</label>
+                    </div>
+                    <div class="breakdown-section">
+                        <strong>When this breaks down:</strong>
+                        <p>What routines require adult support? Which ones flow naturally?</p>
+                        <textarea style="width: 100%; min-height: 60px; padding: 10px; border-radius: 4px; border: 1px solid #ced4da;"></textarea>
+                    </div>
+                </div>
+                
+                <div class="domain-card">
+                    <h3>Small Group Activities</h3>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Joins small group activities when invited</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Participates in teacher-led small group tasks</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Takes turns with materials and talking</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Follows multi-step directions in small group</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Works on tasks (puzzles, art, games) alongside peers</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Asks questions or shares ideas during small group</label>
+                    </div>
+                    <div class="breakdown-section">
+                        <strong>When this breaks down:</strong>
+                        <p>Does group size matter? Type of activity? Adult proximity?</p>
+                        <textarea style="width: 100%; min-height: 60px; padding: 10px; border-radius: 4px; border: 1px solid #ced4da;"></textarea>
+                    </div>
+                </div>
+                
+                <div class="domain-card">
+                    <h3>Outdoor / Motor Play</h3>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Navigates outdoor play space safely</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Engages with playground equipment</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Participates in outdoor games or group activities</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Joins peers in active play</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Transitions from outdoor to indoor</label>
+                    </div>
+                    <div class="checklist-item">
+                        <label><input type="checkbox"> Manages sensory input of outdoor environment</label>
+                    </div>
+                    <div class="breakdown-section">
+                        <strong>When this breaks down:</strong>
+                        <p>What works outside? What's challenging?</p>
+                        <textarea style="width: 100%; min-height: 60px; padding: 10px; border-radius: 4px; border: 1px solid #ced4da;"></textarea>
+                    </div>
+                </div>
+                
+                <div class="domain-card" style="background: #e7f3ff; border-color: #007bff;">
+                    <h3>Overall Participation Patterns</h3>
+                    <h4>Contexts where child participates most successfully:</h4>
+                    <p style="font-size: 0.95em; font-style: italic;">Which times of day, types of activities, or settings work best?</p>
+                    <textarea style="width: 100%; min-height: 80px; padding: 10px; border-radius: 4px; border: 1px solid #ced4da; margin-bottom: 15px;"></textarea>
+                    
+                    <h4>Contexts where participation breaks down:</h4>
+                    <p style="font-size: 0.95em; font-style: italic;">What situations are hardest? What's different about those contexts?</p>
+                    <textarea style="width: 100%; min-height: 80px; padding: 10px; border-radius: 4px; border: 1px solid #ced4da; margin-bottom: 15px;"></textarea>
+                    
+                    <h4>Supports that help (that all children can use):</h4>
+                    <p style="font-size: 0.95em; font-style: italic;">Visual schedules? Proximity? Peer models? Predictable routines?</p>
+                    <textarea style="width: 100%; min-height: 80px; padding: 10px; border-radius: 4px; border: 1px solid #ced4da; margin-bottom: 15px;"></textarea>
+                    
+                    <h4>What this child needs that peers access naturally:</h4>
+                    <p style="font-size: 0.95em; font-style: italic;">What do other kids do easily that requires extra support for this child?</p>
+                    <textarea style="width: 100%; min-height: 80px; padding: 10px; border-radius: 4px; border: 1px solid #ced4da;"></textarea>
+                </div>
+                
+                <div class="alert" style="background: #d4edda; border-left: 5px solid #28a745; margin-top: 30px;">
+                    <strong>✓ You're Done!</strong><br>
+                    This checklist captures what you see every day. The patterns you've documented help the team understand whether this child needs specialized instruction to access what peers do naturally, or whether universal supports in the classroom are working well.
+                </div>
+            </section>
+            
+            <!-- ALIGNMENT SECTION -->
+            <section id="alignment">
+                <h2>Framework Foundation & Alignment</h2>
+                
+                <p>This assessment framework operationalizes the <strong>Eligibility as Environmental Construct (EEC)</strong> theory for early childhood practice. It shifts from measuring "how disabled is this child" to documenting "what access does this environment provide, and does this child need specialized instruction to participate in ways peers do naturally?"</p>
+                
+                <h3>Theoretical Foundation</h3>
+                <div class="alert alert-info">
+                    Roberts, D. (2025). <em>Eligibility as Environmental Construct (EEC): Applying an Ecological Lens to IDEA Practice.</em> SocArXiv.<br>
+                    <a href="https://doi.org/10.31235/osf.io/nm8v4_v1" target="_blank">https://doi.org/10.31235/osf.io/nm8v4_v1</a>
+                </div>
+                
+                <h3>Aligned State Frameworks & Tools</h3>
+                
+                <div class="domain-card">
+                    <h4>California Preschool/Transitional Kindergarten Learning Foundations (PTKLF)</h4>
+                    <p><em>California Department of Education & WestEd (2024)</em></p>
+                    <p>Defines learning as participation across natural contexts, emphasizes cultural responsiveness, multilingualism, and inclusion of children with disabilities. Explicitly states: <em>"Learning is an integrated experience, and development in one domain affects development in other domains."</em></p>
+                </div>
+                
+                <div class="domain-card">
+                    <h4>Desired Results Developmental Profile (DRDP)</h4>
+                    <p>California's statewide observational assessment tool - already ecological, documents children's learning across natural contexts rather than through standardized testing.</p>
+                </div>
+                
+                <div class="domain-card">
+                    <h4>CDE Rightful Presence & Inclusive Early Education</h4>
+                    <p><em>California Department of Education (2024)</em></p>
+                    <p>Policy guidance defining inclusion as belonging and access within community settings - treating the environment, not the child, as the locus of change.</p>
+                </div>
+                
+                <div class="domain-card">
+                    <h4>ECTA Center Preschool LRE Decision-Making</h4>
+                    <p>Federal technical assistance emphasizing environmental analysis over categorical severity in preschool placement decisions.</p>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <strong>Important:</strong> This framework doesn't create new requirements - it provides the bridge between what California already defines as high-quality early learning (PTKLF) and what IDEA requires for eligibility determination (educational impact). By documenting participation and environmental access, teams can make eligibility decisions that honor both ecological validity and legal compliance.
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+        
+        // Add click handlers to checklist items to toggle breakdown sections
+        document.addEventListener('DOMContentLoaded', function() {
+            const checklistItems = document.querySelectorAll('.checklist-item');
+            checklistItems.forEach(item => {
+                const checkbox = item.querySelector('input[type="checkbox"]');
+                const breakdownSection = item.parentElement.querySelector('.breakdown-section');
+                
+                if (checkbox && breakdownSection) {
+                    checkbox.addEventListener('change', function() {
+                        if (this.checked) {
+                            breakdownSection.classList.add('show');
+                        } else {
+                            breakdownSection.classList.remove('show');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+                
